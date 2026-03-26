@@ -1,0 +1,77 @@
+# rkhunter 1.4.6 — Scan Summary
+# Date: March 25, 2026
+# Target: macOS Tahoe (Darwin 25.3.0, ARM64)
+# Note: Hostnames, usernames, and paths redacted for OPSEC
+
+================================================================================
+  System Checks Summary
+================================================================================
+
+  File properties checks:
+  - Files checked: 106
+  - Suspect files: 3 (all Apple script replacements — false positives)
+
+  Suspect files detail:
+  - /usr/bin/fuser    — replaced by Perl script (normal since Catalina)
+  - /usr/bin/whatis   — replaced by POSIX shell script (normal since Catalina)
+  - /usr/bin/shasum   — replaced by Perl script (normal since Catalina)
+
+  Rootkit checks:
+  - Rootkits checked: 385
+  - Possible rootkits: 0
+
+================================================================================
+  Rootkits Scanned (All Clear):
+================================================================================
+
+  55808 Trojan, ADM Worm, AjaKit, Adore, aPa Kit, Apache Worm,
+  Ambient (ark), Balaur, BeastKit, beX2, BOBKit, Boonana Trojan,
+  cb Rootkit, CiNIK Worm, Danny-Boy's Abuse Kit, Devil RootKit,
+  Diamorphine LKM, Dica-Kit, Dreams, Duarawkz, Ebury backdoor,
+  Enye LKM, Flea Linux, Fu Rootkit, Fuck`it Rootkit, GasKit,
+  Heroin LKM, HjC Kit, ignoKit, Inqtana Worm (A/B/C),
+  IntoXonia-NG, Irix, Jynx, Jynx2, KBeast, Keydnap backdoor,
+  Kitko, Knark, Komplex Trojan, ld-linuxv.so, Li0n Worm,
+  Lockit/LJK2, Mokes backdoor, Mood-NT, MRK, Ni0, Ohhara,
+  Optic Kit, OS X Rootkit, Oz, Phalanx, Phalanx2, Portacelo,
+  Proton backdoor, R3dstorm, RH-Sharpe's, RSHA's, Scalper Worm,
+  Sebek LKM, Shutdown, SHV4, SHV5, Sin, Slapper Worm, Sneakin,
+  Spanish, Suckit, Superkit, TBD, TeLeKiT, Togroot, T0rn,
+  trNkit, Trojanit Kit, Tuxtendo, URK, Vampire, VcKit, Volc,
+  weaponX, Xzibit, zaRwT.KiT, ZK Rootkit
+
+================================================================================
+  Additional Checks:
+================================================================================
+
+  Possible rootkit files/directories: None found
+  Suspicious (large) shared memory: Skipped (Linux only)
+  Login backdoors: None found
+  Sniffer log files: None found
+  Suspicious directories: None found
+  Running process check: None found
+
+================================================================================
+  Network Checks:
+================================================================================
+
+  Backdoor ports checked (all clear):
+  TCP: 1524, 1984, 2006, 2128, 6666, 6667, 6668, 6669,
+       7000, 13000, 14856, 25000, 29812, 31337, 32982,
+       33369, 47107, 47018, 60922, 62883, 65535
+  UDP: 2001
+
+  Promiscuous interfaces: en1, en2 (inactive Thunderbolt bridge — normal)
+
+================================================================================
+  System Configuration:
+================================================================================
+
+  SSH root access: WARNING — PermitRootLogin not set (remediated post-scan)
+  SSH protocol v1: WARNING — Protocol not set (remediated post-scan)
+  System logging: Running (syslog)
+  Hidden files: /usr/share/man/man5/.rhosts.5 (standard macOS man page)
+
+================================================================================
+  Scan Duration: 1 minute, 13 seconds
+================================================================================

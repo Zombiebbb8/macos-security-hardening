@@ -1,0 +1,98 @@
+# Lynis 3.1.6 — Scan Summary
+# Date: March 25, 2026
+# Target: macOS Tahoe 26.3.1 (ARM64)
+# Note: Hostnames, usernames, and paths redacted for OPSEC
+
+================================================================================
+  Lynis 3.1.6 Results
+================================================================================
+
+  Scan mode: Normal
+  Tests performed: 173
+  Plugins enabled: 2
+  Hardening index: 73 [##############      ]
+
+  Software components:
+  - Firewall               [V]
+  - Intrusion software      [X]
+  - Malware scanner         [V]
+
+================================================================================
+  Warnings (2):
+================================================================================
+
+  ! Nameserver 9.9.9.9 does not respond [NETW-2704]
+  ! Could not find 2 responsive nameservers [NETW-2705]
+
+================================================================================
+  Suggestions (16):
+================================================================================
+
+  * Install a PAM module for password strength testing [AUTH-9262]
+  * Symlinked mount points need manual check: /home, /tmp, /var [FILE-6310]
+  * Add IP name and FQDN to /etc/hosts [NAME-4404]
+  * Install a package audit tool [PKGS-7398]
+  * Check connection to nameserver 9.9.9.9 [NETW-2704]
+  * Add backup nameserver to resolv.conf [NETW-2705]
+  * Install Apache mod_evasive [HTTP-6640]
+  * Install Apache ModSecurity [HTTP-6643]
+  * Check deleted files still in use [LOGG-2190]
+  * Consider disabling com.apple.ftp-proxy [INSE-8050]
+  * Determine if automation tools are present [TOOL-5002]
+  * Restrict file permissions [FILE-7524]
+  * Check home directory permissions [HOME-9304]
+  * Harden compilers [HRDN-7222]
+  * Consider restricting SSH config permissions [FILE-7524]
+
+================================================================================
+  Key Findings (Detail):
+================================================================================
+
+  Boot and services:
+  - Service Manager: launchd
+
+  Kernel / Memory:
+  - Dead/zombie processes: NOT FOUND
+  - IO waiting processes: NOT FOUND
+
+  Users and Authentication:
+  - Administrator accounts: OK
+  - Unique UIDs: OK
+  - Unique group IDs: OK
+  - Password hashing: OK
+  - Sudoers file permissions: WARNING (sudoers.d)
+  - Sudoers file: OK
+
+  Networking:
+  - Nameserver 1.1.1.1: OK
+  - Nameserver 9.9.9.9: NO RESPONSE
+  - Default gateway: DONE
+  - DHCP client: NOT ACTIVE
+
+  Firewalls:
+  - macOS Application Firewall: ENABLED
+  - Host based firewall: ACTIVE
+
+  Web server:
+  - Apache found with 114 loadable modules
+  - mod_evasive: NOT FOUND
+  - ModSecurity: NOT FOUND
+
+  SSH:
+  - Running SSH daemon: NOT FOUND (not actively serving)
+
+  Cryptography:
+  - Expired SSL certificates: NONE
+  - FileVault: ENABLED
+
+  File integrity:
+  - mtree: FOUND
+
+  Malware:
+  - Malware scanner: FOUND (active agent)
+  - Rootkit scanner: NOT FOUND (pre-rkhunter install)
+
+  Insecure services:
+  - xinetd: NOT ACTIVE
+  - fingerd: OK
+  - ftp-proxy: present (flagged for disabling)
